@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "Journal Redesign",
+  "version": "0.3.0",
+  "description": "Новый интерфейс для journal.top-academy.ru: чёрная тема, Liquid Glass, помощник на opencode.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://msapi.top-academy.ru/*",
+    "https://text.pollinations.ai/*",
+    "https://vireonix.ai/*",
+    "https://api.apikeyfreellm.com/*",
+    "https://openrouter.ai/*",
+    "https://*.top-academy.ru/*",
+    "https://*.twcstorage.ru/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Journal Redesign",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://journal.top-academy.ru/*"
+      ],
+      "js": [
+        "hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://journal.top-academy.ru/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
